@@ -1,0 +1,47 @@
+// ---- Sample bike data (edit as you like) ----
+const BIKES=[
+ {name:"Torque 70 City",type:"Commuter",cc:"70cc",price:165000,color:"#c0392b",mileage:"70 km/l",top:"85 km/h",desc:"Affordable and fuel-efficient for daily trips to work or college."},
+ {name:"Torque 125 Rider",type:"Commuter",cc:"125cc",price:289000,color:"#2e6da4",mileage:"55 km/l",top:"105 km/h",desc:"Comfortable seat and quick pickup, ideal for city riding."},
+ {name:"Torque 150 Street",type:"Sports",cc:"150cc",price:455000,color:"#1f1f1f",mileage:"42 km/l",top:"120 km/h",desc:"Sporty looks with disc brakes and a digital meter."},
+ {name:"Torque 250 Sport",type:"Sports",cc:"250cc",price:890000,color:"#f2c230",mileage:"32 km/l",top:"150 km/h",desc:"Powerful engine and ABS, built for the highway."},
+ {name:"Torque 400 Cruiser",type:"Cruiser",cc:"400cc",price:1350000,color:"#6b4c2a",mileage:"28 km/l",top:"140 km/h",desc:"Relaxed riding position for long journeys."},
+ {name:"Torque EV Glide",type:"Electric",cc:"Electric",price:395000,color:"#2f7d4f",mileage:"90 km/charge",top:"70 km/h",desc:"No fuel costs and a quiet, smooth ride."}
+];
+BIKES.forEach(b=>b.img="images/"+b.name.toLowerCase().replace(/\s+/g,"-")+".svg");
+const fmt=n=>"Rs "+n.toLocaleString("en-PK");
+function bikeSVG(c){return `<svg class="bike" viewBox="0 0 400 220" role="img" aria-label="Motorbike illustration" width="100%">
+<g fill="none" stroke="#15171a" stroke-width="10"><circle cx="90" cy="150" r="42"/><circle cx="310" cy="150" r="42"/></g>
+<g fill="#15171a"><circle cx="90" cy="150" r="8"/><circle cx="310" cy="150" r="8"/></g>
+<g stroke="#15171a" stroke-width="8" stroke-linecap="round" fill="none"><path d="M310 150L275 72"/><path d="M262 60L294 68"/><path d="M90 150L170 136"/><path d="M165 158L105 168" stroke="#8a8f98"/></g>
+<rect x="165" y="118" width="68" height="40" rx="8" fill="#3a3e45"/>
+<path d="M118 106L200 84L252 90L272 112L232 126L150 130Z" fill="${c}" stroke="#15171a" stroke-width="3"/>
+<path d="M84 100L150 98L166 109L90 115Z" fill="#15171a"/>
+<circle cx="284" cy="80" r="9" fill="#f2c230" stroke="#15171a" stroke-width="3"/></svg>`}
+document.querySelectorAll("[data-bike]").forEach(el=>el.innerHTML=bikeSVG(el.dataset.bike));
+function cardHTML(b){return `<article class="card"><div class="art"><img src="${b.img}" alt="${b.name} motorcycle" width="400" height="240" loading="lazy"></div><div class="body"><span class="tag">${b.type}</span><h3>${b.name}</h3><div class="price">${fmt(b.price)}</div><ul><li>Engine: ${b.cc}</li><li>Mileage: ${b.mileage}</li><li>Top speed: ${b.top}</li></ul><p>${b.desc}</p><a class="btn dark" href="contact.html?bike=${encodeURIComponent(b.name)}">Book a test ride</a></div></article>`}
+// featured (home) and full list (bikes page)
+const feat=document.getElementById("featured");
+if(feat)feat.innerHTML=BIKES.slice(0,3).map(cardHTML).join("");
+const list=document.getElementById("bikeList");
+if(list){
+ const render=t=>list.innerHTML=BIKES.filter(b=>t==="All"||b.type===t).map(cardHTML).join("");
+ const fb=document.getElementById("filters");
+ ["All","Commuter","Sports","Cruiser","Electric"].forEach((t,i)=>{const x=document.createElement("button");x.textContent=t;x.type="button";if(!i)x.className="on";x.onclick=()=>{fb.querySelectorAll("button").forEach(y=>y.className="");x.className="on";render(t)};fb.appendChild(x)});
+ render("All");
+}
+// mobile menu
+const bg=document.querySelector(".burger"),mn=document.querySelector(".menu");
+if(bg)bg.onclick=()=>{const o=mn.classList.toggle("open");bg.setAttribute("aria-expanded",o)};
+// contact form + bike select
+const sel=document.getElementById("bike");
+if(sel){BIKES.forEach(b=>sel.add(new Option(b.name,b.name)));const q=new URLSearchParams(location.search).get("bike");if(q)sel.value=q}
+const form=document.getElementById("contactForm");
+if(form)form.addEventListener("submit",e=>{
+ e.preventDefault();
+ const n=form.name.value.trim(),p=form.phone.value.trim(),m=form.message.value.trim();
+ const err=document.getElementById("err");
+ if(n.length<3){err.textContent="Please enter a name with at least 3 characters.";return}
+ if(!/^[0-9+\-\s]{10,15}$/.test(p)){err.textContent="Please enter a valid phone number (e.g. 0300 1234567).";return}
+ if(m.length<5){err.textContent="Please write a short message.";return}
+ err.textContent="";form.reset();document.getElementById("ok").classList.add("show");
+});
