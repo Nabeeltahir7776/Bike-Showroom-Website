@@ -7,7 +7,11 @@ const BIKES=[
  {name:"Torque 400 Cruiser",type:"Cruiser",cc:"400cc",price:1350000,color:"#6b4c2a",mileage:"28 km/l",top:"140 km/h",desc:"Relaxed riding position for long journeys."},
  {name:"Torque EV Glide",type:"Electric",cc:"Electric",price:395000,color:"#2f7d4f",mileage:"90 km/charge",top:"70 km/h",desc:"No fuel costs and a quiet, smooth ride."}
 ];
-BIKES.forEach(b=>b.img="images/"+b.name.toLowerCase().replace(/\s+/g,"-")+".svg");
+BIKES.forEach(b=>b.base="images/"+b.name.toLowerCase().replace(/\s+/g,"-"));
+// Photo dhoondo: jpg, jpeg, png, webp, phir drawing (svg)
+const EXTS=["jpg","jpeg","png","webp","svg"];
+function nextExt(img){const i=+img.dataset.i+1;if(i<EXTS.length){img.dataset.i=i;img.src=img.dataset.base+"."+EXTS[i]}else img.onerror=null}
+const st=document.createElement("style");st.textContent=".card .art img{aspect-ratio:5/3;object-fit:cover;width:100%}";document.head.appendChild(st);
 const fmt=n=>"Rs "+n.toLocaleString("en-PK");
 function bikeSVG(c){return `<svg class="bike" viewBox="0 0 400 220" role="img" aria-label="Motorbike illustration" width="100%">
 <g fill="none" stroke="#15171a" stroke-width="10"><circle cx="90" cy="150" r="42"/><circle cx="310" cy="150" r="42"/></g>
@@ -18,7 +22,7 @@ function bikeSVG(c){return `<svg class="bike" viewBox="0 0 400 220" role="img" a
 <path d="M84 100L150 98L166 109L90 115Z" fill="#15171a"/>
 <circle cx="284" cy="80" r="9" fill="#f2c230" stroke="#15171a" stroke-width="3"/></svg>`}
 document.querySelectorAll("[data-bike]").forEach(el=>el.innerHTML=bikeSVG(el.dataset.bike));
-function cardHTML(b){return `<article class="card"><div class="art"><img src="${b.img}" alt="${b.name} motorcycle" width="400" height="240" loading="lazy"></div><div class="body"><span class="tag">${b.type}</span><h3>${b.name}</h3><div class="price">${fmt(b.price)}</div><ul><li>Engine: ${b.cc}</li><li>Mileage: ${b.mileage}</li><li>Top speed: ${b.top}</li></ul><p>${b.desc}</p><a class="btn dark" href="contact.html?bike=${encodeURIComponent(b.name)}">Book a test ride</a></div></article>`}
+function cardHTML(b){return `<article class="card"><div class="art"><img src="${b.base}.jpg" data-base="${b.base}" data-i="0" onerror="nextExt(this)" alt="${b.name} motorcycle" width="400" height="240" loading="lazy"></div><div class="body"><span class="tag">${b.type}</span><h3>${b.name}</h3><div class="price">${fmt(b.price)}</div><ul><li>Engine: ${b.cc}</li><li>Mileage: ${b.mileage}</li><li>Top speed: ${b.top}</li></ul><p>${b.desc}</p><a class="btn dark" href="contact.html?bike=${encodeURIComponent(b.name)}">Book a test ride</a></div></article>`}
 // featured (home) and full list (bikes page)
 const feat=document.getElementById("featured");
 if(feat)feat.innerHTML=BIKES.slice(0,3).map(cardHTML).join("");
