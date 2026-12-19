@@ -83,3 +83,27 @@ img{max-width:100%;height:auto;display:block}
 .avatar{width:72px;height:72px;border-radius:50%;margin-bottom:.6rem}
 .icon{width:48px;height:48px;margin-bottom:.6rem}
 .split img{border:2px solid var(--asphalt);border-radius:6px}
+
+/* ===== Animations ===== */
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes drive{from{opacity:0;transform:translateX(140px)}to{opacity:1;transform:none}}
+@keyframes dashes{to{background-position:-96px 0}}
+.hero h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero p{animation:rise .9s .15s cubic-bezier(.2,.7,.2,1) both}
+.hero .btn{animation:rise .9s .3s cubic-bezier(.2,.7,.2,1) both}
+.heroimg{animation:drive 1.2s .2s cubic-bezier(.2,.8,.2,1) both}
+.road::after{background:linear-gradient(90deg,var(--lane) 48px,transparent 48px);background-size:96px 100%;animation:dashes 1s linear infinite}
+.page-title h1{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+#progress{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--lane);transform-origin:left;transform:scaleX(0);z-index:50}
+header{transition:box-shadow .3s}
+header.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.btn{transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-3px)}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.rv.done{transition:transform .2s ease-out,box-shadow .3s;transition-delay:0s}
+.card .art{overflow:hidden}
+.card .art img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .art img{transform:scale(1.08)}
+.card:hover{box-shadow:0 18px 40px rgba(0,0,0,.2)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
