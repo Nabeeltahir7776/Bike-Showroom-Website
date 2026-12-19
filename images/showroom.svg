@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="600" height="340"><rect width="600" height="340" fill="#e9e7e2"/><rect y="290" width="600" height="50" fill="#cfcdc6"/><rect x="60" y="70" width="480" height="220" fill="#23262b"/><rect x="60" y="70" width="480" height="50" fill="#f2c230"/><text x="300" y="105" text-anchor="middle" font-family="Arial Narrow,Arial,sans-serif" font-weight="700" font-size="30" fill="#15171a">TORQUE BIKES</text><path d="M60 120h480l-20 30H80z" fill="#b23a2b"/><rect x="90" y="170" width="200" height="120" fill="#cfe4f0"/><rect x="310" y="170" width="200" height="120" fill="#cfe4f0"/><g transform="translate(95 205) scale(.38)"><g fill="none" stroke="#15171a" stroke-width="10"><circle cx="90" cy="150" r="42"/><circle cx="310" cy="150" r="42"/></g>
+<g fill="#15171a"><circle cx="90" cy="150" r="8"/><circle cx="310" cy="150" r="8"/></g>
+<g stroke="#15171a" stroke-width="8" stroke-linecap="round" fill="none"><path d="M310 150L275 72"/><path d="M262 60L294 68"/><path d="M90 150L170 136"/><path d="M165 158L105 168" stroke="#8a8f98"/></g>
+<rect x="165" y="118" width="68" height="40" rx="8" fill="#3a3e45"/>
+<path d="M118 106L200 84L252 90L272 112L232 126L150 130Z" fill="#c0392b" stroke="#15171a" stroke-width="3"/>
+<path d="M84 100L150 98L166 109L90 115Z" fill="#15171a"/>
+<circle cx="284" cy="80" r="9" fill="#f2c230" stroke="#15171a" stroke-width="3"/></g><g transform="translate(318 205) scale(.38)"><g fill="none" stroke="#15171a" stroke-width="10"><circle cx="90" cy="150" r="42"/><circle cx="310" cy="150" r="42"/></g>
+<g fill="#15171a"><circle cx="90" cy="150" r="8"/><circle cx="310" cy="150" r="8"/></g>
+<g stroke="#15171a" stroke-width="8" stroke-linecap="round" fill="none"><path d="M310 150L275 72"/><path d="M262 60L294 68"/><path d="M90 150L170 136"/><path d="M165 158L105 168" stroke="#8a8f98"/></g>
+<rect x="165" y="118" width="68" height="40" rx="8" fill="#3a3e45"/>
+<path d="M118 106L200 84L252 90L272 112L232 126L150 130Z" fill="#2e6da4" stroke="#15171a" stroke-width="3"/>
+<path d="M84 100L150 98L166 109L90 115Z" fill="#15171a"/>
+<circle cx="284" cy="80" r="9" fill="#f2c230" stroke="#15171a" stroke-width="3"/></g><path d="M300 170v120" stroke="#23262b" stroke-width="10"/></svg>
