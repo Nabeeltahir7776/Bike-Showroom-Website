@@ -49,3 +49,48 @@ if(form)form.addEventListener("submit",e=>{
  if(m.length<5){err.textContent="Please write a short message.";return}
  err.textContent="";form.reset();document.getElementById("ok").classList.add("show");
 });
+
+// ===== Animations =====
+(function(){
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const hdr=document.querySelector("header");
+ const bar=document.createElement("div");bar.id="progress";document.body.appendChild(bar);
+ const hi=document.querySelector(".heroimg");
+ function onScroll(){
+  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform="scaleX("+(h>0?y/h:0)+")";
+  hdr.classList.toggle("scrolled",y>10);
+  if(hi&&!reduce&&y<700)hi.style.translate="0 "+(y*0.12)+"px";
+ }
+ addEventListener("scroll",onScroll,{passive:true});onScroll();
+ // reveal on scroll
+ const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);setTimeout(()=>e.target.classList.add("done"),1300)}
+ }),{threshold:.15});
+ function scan(){
+  if(reduce)return;
+  document.querySelectorAll("main h2, main .box, main .card, .facts .wrap>div, .split>*, main table, .page-title p").forEach(el=>{
+   if(el.dataset.rv)return;el.dataset.rv=1;
+   const i=[...el.parentElement.children].indexOf(el);
+   el.style.setProperty("--d",Math.min(i,6)*0.09+"s");
+   el.classList.add("rv");io.observe(el);
+  });
+ }
+ new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan();
+ // number counters
+ if(!reduce)document.querySelectorAll(".facts b").forEach(b=>{
+  const m=b.textContent.match(/^(\d+)(.*)$/);if(!m)return;
+  const to=+m[1],suf=m[2];b.textContent="0"+suf;
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();const t0=performance.now();
+   (function f(t){const p=Math.min((t-t0)/1200,1);b.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)})(t0)}}).observe(b);
+ });
+ // card tilt on mouse move
+ if(!reduce&&matchMedia("(hover:hover)").matches)document.addEventListener("pointermove",e=>{
+  const c=e.target.closest&&e.target.closest(".card");
+  document.querySelectorAll(".card.tilt").forEach(x=>{if(x!==c){x.style.transform="";x.classList.remove("tilt")}});
+  if(!c||!c.classList.contains("done"))return;
+  const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+  c.classList.add("tilt");
+  c.style.transform="perspective(800px) rotateY("+(px*8)+"deg) rotateX("+(-py*8)+"deg) translateY(-6px)";
+ });
+})();
